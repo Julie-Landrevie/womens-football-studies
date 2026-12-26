@@ -1,0 +1,15 @@
+sex,outcome,league_share,p
+men,worked,0.2145,0.0005
+men,first_ball,0.005,0.3428
+men,second_ball,0.1144,0.0035
+men,shot_8,0.0,1.0
+men,xg_8,0.0725,0.029
+men,goal_8,0.0,1.0
+men,risk_xg_20,0.0254,0.1734
+women,worked,0.0114,0.3358
+women,first_ball,0.0983,0.02
+women,second_ball,0.0995,0.026
+women,shot_8,0.0,1.0
+women,xg_8,0.0288,0.2254
+women,goal_8,0.0608,0.0745
+women,risk_xg_20,0.0,1.0

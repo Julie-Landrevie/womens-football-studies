@@ -1,6 +1,6 @@
 # Women’s football studies
 
-Seven short studies on women’s football. Each one asks a question, uses open data, gives an answer with its 95% confidence interval, states its limits, and is published even when the result is null.
+Eight short studies on women’s football. Each one asks a question, uses open data, gives an answer with its 95% confidence interval, states its limits, and is published even when the result is null.
 
 | Study | Question | Short answer |
 |---|---|---|
@@ -11,6 +11,7 @@ Seven short studies on women’s football. Each one asks a question, uses open d
 | [5](#study-5--liga-f-does-passing-more-phase-by-phase-go-with-points) | In Liga F, does passing more go with more points? | Not within a team; between teams, unconfirmed |
 | [6](#study-6--five-womens-leagues-same-link-everywhere-same-style) | Do five leagues share the same link, and the same style? | The link is weak; style belongs to teams more than to leagues |
 | [7](#study-7--the-big-stadium-a-good-deal-for-womens-teams) | What does playing in the men’s stadium change? | Nearly five times the crowd; no visible change on the pitch, without ruling one out |
+| [8](#study-8--corners-what-can-be-trusted-after-one-season) | On corners, which numbers can be trusted after one season? | How a team plays them, not what they bring; corners played short bring fewer chances |
 
 Data: **StatsBomb Open Data** (https://github.com/statsbomb/open-data), under the terms of the StatsBomb licence; study 7: **English Wikipedia** (CC BY-SA 4.0).
 
@@ -26,6 +27,9 @@ python scripts/study5_phases_ligaf.py       # study 5 (downloads the 240 matches
 python scripts/study6_leagues.py            # study 6 (five leagues, ~2.3 GB the first time)
 python scripts/study7_fetch.py              # study 7: Wikipedia pages of the Women’s Super League
 python scripts/study7_big_stadium.py        # study 7: stands and pitch
+python scripts/study8_corners.py            # study 8: direct corners (~3 GB of events the first time)
+python scripts/study8b_short_corners.py     # study 8: short corners and all corners together
+python scripts/study8c_influences.py        # study 8: risk, team, league, score, style, men (~4.5 GB more)
 python -m pytest -q tests
 ```
 
@@ -348,3 +352,77 @@ Files: `results/study6_phases.csv`, `study6_style.csv`, `study6_teams.csv`, `stu
 - Everton 2025/26 plays at Goodison Park, the men’s team’s former stadium, counted as the usual ground; without that season, nothing changes.
 
 Files: `results/study7_results.csv`, `study7_clubs.csv`, `study7_raw.csv`, `study7_matches.csv` (taken from Wikipedia, CC BY-SA 4.0).
+
+---
+
+## Study 8 — Corners: what can be trusted after one season?
+
+![Reliability of each step of a corner over 22 matches](figures/study8_reliability.png)
+
+**Questions.** Goals from corners are too rare to judge a team. (1) Going back up the chain (first contact, second ball, shot, xG), does any step become reliable within a season? (2) Does a corner played short bring as much as a direct one?
+
+**Data.** StatsBomb Open Data. Women: 1,096 matches, 97 team-seasons, 10,402 corners (WSL 2018/19, 2019/20, 2020/21, 2023/24; Frauen-Bundesliga, Liga F and Serie A 2023/24; NWSL 2023). Men, to check whether the results hold elsewhere: 1,517 matches, 80 team-seasons, 15,482 corners (Premier League, La Liga, Serie A, Ligue 1, 2015/16).
+
+**Definitions** (written before looking at team results; detail in `src/studies/corners.py`). First contact and second ball are not tagged in the data: both are read from the order of events.
+- *Direct corner*: in the air, at least 15 yards. *Low corner*: along the ground, straight into the box. *Worked corner*: played short first.
+- *First contact*: first real touch within 8 seconds. For a worked corner, first touch after the ball is sent into the box, because its first pass is not contested.
+- *Second ball*: when the defence touches the ball first and it stays in play, the team of the next player to touch it, within 8 seconds.
+- *Shot, xG, goal*: within 8 seconds of the first contact, before play stops. Several shots are combined into one xG; own goals count.
+- The 8-second window and the short-corner rule follow Jaime Oriol Goicoechea, *After the First Touch: What Decides the Second Ball at Set Pieces* (Hudl, 2026), who measured the season reliability of goals scored after the first touch in men’s football.
+
+**Method.** Split-half reliability by team, as in study 1: 200 random splits of the matches, median, Spearman-Brown projection to 22 matches. Each team is measured against its league-season average, so that differences between leagues do not count as reliability. 95% intervals: bootstrap over clubs. Reading: ≥ 0.7 reliable.
+
+### 1. One season shows how a team plays its corners, not what they bring
+
+| Over 22 matches | Women, attack | Women, defence | Men, attack |
+|---|---|---|---|
+| Share of worked corners | **0.74** [0.60, 0.82] | – | **0.76** [0.67, 0.83] |
+| First contact won | 0.54 [0.41, 0.64] | 0.01 [−0.33, 0.28] | 0.34 [0.18, 0.49] |
+| Second ball won | 0.12 [−0.29, 0.35] | 0.11 [−0.19, 0.32] | 0.03 [−0.12, 0.21] |
+| Shot | 0.44 [0.22, 0.59] | 0.15 [−0.15, 0.34] | 0.32 [0.16, 0.46] |
+| xG | 0.42 [0.18, 0.59] | 0.39 [0.12, 0.53] | 0.22 [0.04, 0.35] |
+| Goal | 0.11 [−0.32, 0.33] | 0.16 [−0.21, 0.36] | 0.08 [−0.16, 0.28] |
+
+Outcomes: direct corners. Share of worked corners: all corners.
+
+- **No outcome reaches 0.7 in a season**, not even at the top of its interval. The best one, first contact in attack, needs about 43 matches, or two WSL seasons. In the men’s leagues, none reaches it over 38 matches either.
+- **Winning the second ball does not show up as a stable team quality** in these data.
+- **The choice to play short does**, in women’s and men’s football. It ranges from 1% to 38% of a women’s team’s corners.
+- Adding short corners, each read with its own steps, does not make any outcome reliable.
+- The number of direct corners per match is reliable in the women’s leagues (0.85) but not in the men’s (0.49).
+
+### 2. Worked corners bring fewer chances than direct ones
+
+![Direct and worked corners: shots, xG and goals](figures/study8_short_corners.png)
+
+| Gap per 100 corners, worked − direct | Women | Men |
+|---|---|---|
+| Shots | −8.2 [−11.5, −4.7] | −4.1 [−6.1, −2.0] |
+| xG | −1.1 [−1.7, −0.5] | −0.6 [−0.9, −0.2] |
+| Goals | −1.1 [−2.0, −0.2] | −0.5 [−1.2, +0.4] |
+
+Same team, same score state (behind, level, ahead).
+
+- **Corners taken when leading after the 85th minute are left out**: a third of them are worked, and only 32% of those reach the box, against 71% the rest of the time. They are often meant to keep the ball.
+- **Safer? The risk is tiny in both cases.** An opponent’s shot follows within 20 seconds on 0.5% of direct corners in the women’s leagues. Counting chances created minus conceded, direct corners stay ahead: −1.4 xG [−1.9, −0.8] for women, −0.4 [−0.8, 0.0] for men.
+- This is a link, not advice: teams choose when to play short, and the opponent’s set-up is not in the data.
+
+### 3. What shapes a corner?
+
+- **Team**: real differences in worked corners (±7 points around 12%), first contact (±5 around 33%) and xG (±0.7 per 100); none can be shown for goals or second balls. The defending team counts nearly as much for xG.
+- **League**: almost nothing on shots and xG.
+- **Score**: a team that is behind gets a little more xG from a corner (+0.4 per 100 for women [0.1, 0.8], +0.3 for men [0.1, 0.6]); a team that is ahead plays short more often.
+- **Style**: possession and high pressing go with more corners and more worked corners. No link could be shown between nine style dimensions and first contact or xG per corner (threshold corrected for 36 tests).
+- **Women and men**: more shots (35.6 against 30.2 per 100 corners), xG (3.8 against 2.9) and goals (4.0 against 2.9) in the women’s leagues. The men’s data are from 2015/16 and the women’s from 2018 to 2024, so the period may explain part of the gap.
+- **All together**, team, opponent, score and type of corner explain about 1.5% of the differences in xG from one corner to the next (0.6% for men).
+
+**Robustness.** Same reading with 5- and 12-second windows, with at least 60 corners per team, and in the WSL and the other leagues taken apart. For worked corners, same reading with an identical 20-second clock for every corner. A single model with team, opponent, score and end of match gives the same gaps (goals, women: −0.9 [−2.0, +0.1], less certain).
+
+**Limits.**
+- Team measures, not player measures; squads and coaches change within and between seasons.
+- First contact and second ball are deduced, not observed. In 3.6% of direct corners, both teams touch the ball within 0.15 seconds.
+- First contact in the WSL moves from 42% in 2018/19 to 29% in 2019/20: the way events were recorded may have changed. Reliability compares teams within a season, so it does not depend on it.
+- The 2019/20 WSL season was cut short. Penalties won on corners are not counted.
+- About 14 short corners per team and season: no reliability for short corners alone.
+
+Files: `results/study8_reliability.csv`, `study8_women_men_reliability.csv`, `study8_all_corners.csv`, `study8_checks.csv`, `study8_risk.csv`, `study8_keep.csv`, `study8_influence_*.csv`, `study8_one_model.csv`; one row per corner (women) in `study8_corners.csv.gz`.

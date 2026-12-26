@@ -1,0 +1,25 @@
+side,step,sample,direct_only,reliability,low,high,gain,gain_low,gain_high,matches_for_0_7
+attack,first,All corners,0.5445,0.5376,0.3754,0.6469,-0.0069,-0.0795,0.0504,44.1609
+attack,first,"All corners, same mix",0.5445,0.5749,0.4376,0.6729,0.0305,-0.0268,0.086,37.9526
+attack,second,All corners,0.1246,-0.0007,-0.3489,0.2029,-0.1253,-0.3562,0.1106,inf
+attack,second,"All corners, same mix",0.1246,-0.0111,-0.3519,0.19,-0.1357,-0.349,0.0824,inf
+attack,shot,All corners,0.437,0.5088,0.3361,0.6282,0.0718,-0.0071,0.1732,49.5638
+attack,shot,"All corners, same mix",0.437,0.5111,0.3302,0.6301,0.0741,-0.0071,0.1682,49.1105
+attack,xg,All corners,0.4181,0.4595,0.2484,0.6259,0.0414,-0.0609,0.1534,60.3838
+attack,xg,"All corners, same mix",0.4181,0.4511,0.2454,0.6154,0.033,-0.0767,0.1574,62.4544
+attack,goal,All corners,0.1051,0.08,-0.2802,0.325,-0.025,-0.1902,0.1578,589.9519
+attack,goal,"All corners, same mix",0.1051,0.0614,-0.3,0.3052,-0.0436,-0.2072,0.1419,784.0468
+defence,first,All corners,0.0105,0.0483,-0.3103,0.3239,0.0378,-0.0621,0.167,1011.3703
+defence,first,"All corners, same mix",0.0105,0.0589,-0.291,0.3211,0.0483,-0.0519,0.1542,820.8131
+defence,second,All corners,0.1093,0.1427,-0.1641,0.3598,0.0334,-0.0977,0.1701,308.4334
+defence,second,"All corners, same mix",0.1093,0.1353,-0.1736,0.3547,0.026,-0.1015,0.1634,328.0965
+defence,shot,All corners,0.1464,0.1058,-0.1916,0.3314,-0.0405,-0.1822,0.0993,433.7744
+defence,shot,"All corners, same mix",0.1464,0.0929,-0.2182,0.3259,-0.0535,-0.203,0.0937,501.2348
+defence,xg,All corners,0.3892,0.377,0.1007,0.532,-0.0122,-0.1252,0.0929,84.8187
+defence,xg,"All corners, same mix",0.3892,0.3644,0.0863,0.527,-0.0248,-0.136,0.0758,89.5362
+defence,goal,All corners,0.1648,0.2769,-0.068,0.4485,0.1121,0.0303,0.2491,134.0539
+defence,goal,"All corners, same mix",0.1648,0.2731,-0.0894,0.4428,0.1083,0.0208,0.2344,136.6062
+attack,Share of worked corners,Choice,,0.7366,0.5965,0.8211,,,,18.3546
+defence,Share of worked corners,Choice,,0.34,0.1602,0.5059,,,,99.6255
+attack,Share of low corners,Choice,,0.4267,0.1967,0.601,,,,68.9749
+defence,Share of low corners,Choice,,0.0411,-0.2939,0.3181,,,,1198.392

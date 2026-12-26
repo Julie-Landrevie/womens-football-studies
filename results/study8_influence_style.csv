@@ -1,0 +1,145 @@
+sex,version,style,outcome,r,low,high,threshold_36_tests
+men,raw,tempo,worked,0.227,0.064,0.38,0.353
+men,raw,tempo,first_ball,0.045,-0.238,0.312,0.353
+men,raw,tempo,xg_8,-0.059,-0.282,0.186,0.353
+men,raw,tempo,corners,0.323,0.122,0.489,0.353
+men,raw,long,worked,-0.392,-0.555,-0.224,0.353
+men,raw,long,first_ball,-0.177,-0.403,0.05,0.353
+men,raw,long,xg_8,0.096,-0.146,0.315,0.353
+men,raw,long,corners,-0.461,-0.608,-0.278,0.353
+men,raw,forward,worked,-0.471,-0.642,-0.272,0.353
+men,raw,forward,first_ball,-0.214,-0.444,0.047,0.353
+men,raw,forward,xg_8,0.074,-0.154,0.311,0.353
+men,raw,forward,corners,-0.44,-0.584,-0.246,0.353
+men,raw,carries,worked,0.021,-0.207,0.255,0.353
+men,raw,carries,first_ball,0.168,-0.085,0.384,0.353
+men,raw,carries,xg_8,-0.16,-0.38,0.052,0.353
+men,raw,carries,corners,0.184,-0.024,0.385,0.353
+men,raw,transitions,worked,-0.501,-0.647,-0.337,0.353
+men,raw,transitions,first_ball,-0.179,-0.393,0.059,0.353
+men,raw,transitions,xg_8,0.099,-0.147,0.339,0.353
+men,raw,transitions,corners,-0.303,-0.462,-0.118,0.353
+men,raw,crosses,worked,-0.269,-0.472,-0.041,0.353
+men,raw,crosses,first_ball,-0.112,-0.35,0.116,0.353
+men,raw,crosses,xg_8,0.179,-0.036,0.39,0.353
+men,raw,crosses,corners,-0.124,-0.322,0.085,0.353
+men,raw,pressures,worked,0.387,0.217,0.548,0.353
+men,raw,pressures,first_ball,-0.041,-0.257,0.186,0.353
+men,raw,pressures,xg_8,-0.107,-0.301,0.091,0.353
+men,raw,pressures,corners,0.56,0.398,0.692,0.353
+men,raw,high_press,worked,0.17,-0.037,0.382,0.353
+men,raw,high_press,first_ball,0.151,-0.089,0.387,0.353
+men,raw,high_press,xg_8,0.184,-0.08,0.389,0.353
+men,raw,high_press,corners,0.475,0.309,0.614,0.353
+men,raw,possession,worked,0.499,0.342,0.642,0.353
+men,raw,possession,first_ball,0.156,-0.072,0.389,0.353
+men,raw,possession,xg_8,-0.098,-0.328,0.13,0.353
+men,raw,possession,corners,0.599,0.476,0.71,0.353
+men,level removed,tempo,worked,0.008,-0.211,0.216,0.354
+men,level removed,tempo,first_ball,-0.127,-0.382,0.119,0.354
+men,level removed,tempo,xg_8,-0.206,-0.403,0.025,0.354
+men,level removed,tempo,corners,-0.1,-0.333,0.14,0.354
+men,level removed,long,worked,-0.212,-0.403,-0.014,0.354
+men,level removed,long,first_ball,-0.025,-0.267,0.236,0.354
+men,level removed,long,xg_8,0.286,0.073,0.476,0.354
+men,level removed,long,corners,-0.061,-0.261,0.154,0.354
+men,level removed,forward,worked,-0.34,-0.551,-0.114,0.354
+men,level removed,forward,first_ball,-0.094,-0.325,0.145,0.354
+men,level removed,forward,xg_8,0.219,0.049,0.394,0.354
+men,level removed,forward,corners,-0.105,-0.312,0.127,0.354
+men,level removed,carries,worked,0.056,-0.175,0.297,0.354
+men,level removed,carries,first_ball,0.194,-0.033,0.385,0.354
+men,level removed,carries,xg_8,-0.148,-0.356,0.059,0.354
+men,level removed,carries,corners,0.309,0.104,0.509,0.354
+men,level removed,transitions,worked,-0.406,-0.589,-0.218,0.354
+men,level removed,transitions,first_ball,-0.085,-0.313,0.152,0.354
+men,level removed,transitions,xg_8,0.198,0.008,0.397,0.354
+men,level removed,transitions,corners,-0.03,-0.238,0.173,0.354
+men,level removed,crosses,worked,-0.146,-0.373,0.092,0.354
+men,level removed,crosses,first_ball,-0.021,-0.253,0.189,0.354
+men,level removed,crosses,xg_8,0.271,0.084,0.444,0.354
+men,level removed,crosses,corners,0.177,-0.08,0.432,0.354
+men,level removed,pressures,worked,0.257,0.077,0.425,0.354
+men,level removed,pressures,first_ball,-0.184,-0.392,0.026,0.354
+men,level removed,pressures,xg_8,-0.219,-0.406,-0.009,0.354
+men,level removed,pressures,corners,0.374,0.152,0.542,0.354
+men,level removed,high_press,worked,-0.071,-0.274,0.142,0.354
+men,level removed,high_press,first_ball,0.008,-0.229,0.246,0.354
+men,level removed,high_press,xg_8,0.103,-0.134,0.315,0.354
+men,level removed,high_press,corners,0.144,-0.048,0.335,0.354
+men,level removed,possession,worked,0.364,0.157,0.556,0.354
+men,level removed,possession,first_ball,-0.029,-0.249,0.193,0.354
+men,level removed,possession,xg_8,-0.335,-0.489,-0.167,0.354
+men,level removed,possession,corners,0.251,0.026,0.446,0.354
+women,raw,tempo,worked,0.112,-0.091,0.347,0.325
+women,raw,tempo,first_ball,0.109,-0.083,0.3,0.325
+women,raw,tempo,xg_8,0.044,-0.205,0.259,0.325
+women,raw,tempo,corners,0.176,-0.062,0.387,0.325
+women,raw,long,worked,-0.395,-0.574,-0.207,0.325
+women,raw,long,first_ball,-0.196,-0.389,0.009,0.325
+women,raw,long,xg_8,-0.232,-0.405,-0.006,0.325
+women,raw,long,corners,-0.665,-0.766,-0.515,0.325
+women,raw,forward,worked,-0.473,-0.615,-0.309,0.325
+women,raw,forward,first_ball,-0.25,-0.425,-0.057,0.325
+women,raw,forward,xg_8,-0.284,-0.49,-0.049,0.325
+women,raw,forward,corners,-0.642,-0.785,-0.423,0.325
+women,raw,carries,worked,-0.052,-0.218,0.136,0.325
+women,raw,carries,first_ball,-0.101,-0.278,0.074,0.325
+women,raw,carries,xg_8,0.028,-0.179,0.249,0.325
+women,raw,carries,corners,0.063,-0.161,0.337,0.325
+women,raw,transitions,worked,-0.374,-0.514,-0.207,0.325
+women,raw,transitions,first_ball,-0.163,-0.334,0.041,0.325
+women,raw,transitions,xg_8,-0.158,-0.344,0.042,0.325
+women,raw,transitions,corners,-0.358,-0.515,-0.165,0.325
+women,raw,crosses,worked,-0.286,-0.461,-0.09,0.325
+women,raw,crosses,first_ball,-0.012,-0.188,0.202,0.325
+women,raw,crosses,xg_8,-0.07,-0.256,0.126,0.325
+women,raw,crosses,corners,-0.343,-0.516,-0.086,0.325
+women,raw,pressures,worked,0.372,0.2,0.535,0.325
+women,raw,pressures,first_ball,0.253,0.085,0.418,0.325
+women,raw,pressures,xg_8,0.239,0.011,0.421,0.325
+women,raw,pressures,corners,0.653,0.521,0.756,0.325
+women,raw,high_press,worked,0.415,0.23,0.587,0.325
+women,raw,high_press,first_ball,0.284,0.084,0.434,0.325
+women,raw,high_press,xg_8,0.307,0.105,0.476,0.325
+women,raw,high_press,corners,0.827,0.74,0.884,0.325
+women,raw,possession,worked,0.499,0.323,0.661,0.325
+women,raw,possession,first_ball,0.285,0.105,0.454,0.325
+women,raw,possession,xg_8,0.28,0.037,0.474,0.325
+women,raw,possession,corners,0.773,0.623,0.87,0.325
+women,level removed,tempo,worked,-0.013,-0.204,0.22,0.369
+women,level removed,tempo,first_ball,0.002,-0.187,0.209,0.369
+women,level removed,tempo,xg_8,-0.068,-0.315,0.15,0.369
+women,level removed,tempo,corners,-0.102,-0.341,0.13,0.369
+women,level removed,long,worked,-0.17,-0.37,0.016,0.369
+women,level removed,long,first_ball,0.065,-0.134,0.266,0.369
+women,level removed,long,xg_8,0.006,-0.187,0.228,0.369
+women,level removed,long,corners,-0.313,-0.473,-0.11,0.369
+women,level removed,forward,worked,-0.258,-0.412,-0.093,0.369
+women,level removed,forward,first_ball,0.037,-0.137,0.227,0.369
+women,level removed,forward,xg_8,-0.027,-0.273,0.222,0.369
+women,level removed,forward,corners,-0.116,-0.406,0.148,0.369
+women,level removed,carries,worked,-0.02,-0.204,0.178,0.369
+women,level removed,carries,first_ball,-0.078,-0.247,0.092,0.369
+women,level removed,carries,xg_8,0.061,-0.122,0.253,0.369
+women,level removed,carries,corners,0.218,0.04,0.394,0.369
+women,level removed,transitions,worked,-0.229,-0.391,-0.049,0.369
+women,level removed,transitions,first_ball,0.002,-0.174,0.195,0.369
+women,level removed,transitions,xg_8,0.003,-0.196,0.199,0.369
+women,level removed,transitions,corners,-0.002,-0.209,0.197,0.369
+women,level removed,crosses,worked,-0.156,-0.32,0.0,0.369
+women,level removed,crosses,first_ball,0.142,-0.044,0.329,0.369
+women,level removed,crosses,xg_8,0.071,-0.118,0.281,0.369
+women,level removed,crosses,corners,-0.091,-0.266,0.092,0.369
+women,level removed,pressures,worked,0.128,-0.059,0.343,0.369
+women,level removed,pressures,first_ball,0.006,-0.169,0.188,0.369
+women,level removed,pressures,xg_8,-0.006,-0.253,0.23,0.369
+women,level removed,pressures,corners,0.258,0.033,0.444,0.369
+women,level removed,high_press,worked,0.145,-0.102,0.369,0.369
+women,level removed,high_press,first_ball,-0.009,-0.184,0.165,0.369
+women,level removed,high_press,xg_8,0.042,-0.146,0.232,0.369
+women,level removed,high_press,corners,0.535,0.337,0.681,0.369
+women,level removed,possession,worked,0.285,0.098,0.467,0.369
+women,level removed,possession,first_ball,-0.038,-0.209,0.124,0.369
+women,level removed,possession,xg_8,-0.034,-0.282,0.219,0.369
+women,level removed,possession,corners,0.322,0.05,0.554,0.369
