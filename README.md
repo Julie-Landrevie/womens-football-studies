@@ -10,7 +10,7 @@ Eight short studies on women’s football. Each one asks a question, uses open d
 | [4](#study-4--are-the-most-intense-styles-more-common-in-the-wsl) | Are intense styles more common in the WSL than in the Premier League? | More pressures and recoveries, far fewer progressive carries and aerial duels |
 | [5](#study-5--liga-f-does-passing-more-phase-by-phase-go-with-points) | In Liga F, does passing more go with more points? | Not within a team; between teams, unconfirmed |
 | [6](#study-6--five-womens-leagues-same-link-everywhere-same-style) | Do five leagues share the same link, and the same style? | The link is weak; style belongs to teams more than to leagues |
-| [7](#study-7--the-big-stadium-a-good-deal-for-womens-teams) | What does playing in the men’s stadium change? | Nearly five times the crowd; no visible change on the pitch, without ruling one out |
+| [7](#study-7--the-big-stadium-a-good-deal-for-womens-teams) | What does playing in the men’s stadium change? | Nearly five times the crowd; no visible change on the pitch, and no visible rise afterwards at the usual ground |
 | [8](#study-8--corners-what-can-be-trusted-after-one-season) | On corners, which numbers can be trusted after one season? | How a team plays them, not what they bring; corners played short bring fewer chances |
 
 Data: **StatsBomb Open Data** (https://github.com/statsbomb/open-data), under the terms of the StatsBomb licence; study 7: **English Wikipedia** (CC BY-SA 4.0).
@@ -27,6 +27,7 @@ python scripts/study5_phases_ligaf.py       # study 5 (downloads the 240 matches
 python scripts/study6_leagues.py            # study 6 (five leagues, ~2.3 GB the first time)
 python scripts/study7_fetch.py              # study 7: Wikipedia pages of the Women’s Super League
 python scripts/study7_big_stadium.py        # study 7: stands and pitch
+python scripts/study7b_after.py             # study 7: crowds at the usual ground after the big stadium
 python scripts/study8_corners.py            # study 8: direct corners (~3 GB of events the first time)
 python scripts/study8b_short_corners.py     # study 8: short corners and all corners together
 python scripts/study8c_influences.py        # study 8: risk, team, league, score, style, men (~4.5 GB more)
@@ -351,7 +352,30 @@ Files: `results/study6_phases.csv`, `study6_style.csv`, `study6_teams.csv`, `stu
 - Revenue and the cost of opening the stadium are not measured: the study does not say whether it pays off.
 - Everton 2025/26 plays at Goodison Park, the men’s team’s former stadium, counted as the usual ground; without that season, nothing changes.
 
-Files: `results/study7_results.csv`, `study7_clubs.csv`, `study7_raw.csv`, `study7_matches.csv` (taken from Wikipedia, CC BY-SA 4.0).
+### After the big stadium: does the crowd come back to the usual ground?
+
+![Crowd at the usual ground before and after the season’s first match in the big stadium](figures/study7_after.png)
+
+**Why.** A record crowd is an event; a habit is what fills a stadium every other week. *Building the Business of Women’s Sport* (The Breakaway, December 2026) argues that a first visit can turn spectators into regulars, without giving a return rate. Attendance figures can test one part of it: does the usual ground fill up more afterwards?
+
+**Method** (set before looking at the results; detail in `src/studies/afterglow.py`). Only matches at the usual ground count: 577 matches, seven completed seasons. “After” starts at the club’s first match of the season in the big stadium. Logarithm of attendance, adjusted for club-season, opponent, month of that season and weekend: each team is compared with itself, and the other clubs show how crowds were moving anyway. 32 club-seasons (11 clubs) have matches on both sides: 108 before, 162 after.
+
+| Crowd at the usual ground, after against before | Multiplier | 95% CI |
+|---|---|---|
+| All matches after | ×0.90 | ×0.77 to ×1.04 |
+| Check: against the crowd expected without the big match | ×0.89 | ×0.74 to ×1.13 |
+| First match after | ×0.85 | ×0.73 to ×1.00 |
+| Second and third | ×0.87 | ×0.73 to ×1.03 |
+
+1. **No visible rise in the same season.** In simulations on these fixtures, a true 20% rise would have been detected 92% of the time, a 10% rise only 39%.
+2. **This is not proof of a fall**: the intervals include “no change”, and the last match before the big one was already a little lower (×0.92 [0.83, 1.03]).
+3. **The next season stays open** (exploratory): the usual ground’s crowd grew more after a season with a big-stadium match (×1.26 [0.98, 1.62], 46 pairs of seasons), but this is not clear-cut, and growing clubs are also the ones that open the big stadium.
+
+Same reading without any one of the 11 clubs, without full grounds, by period, and with other ways of adjusting for the calendar and the opponent.
+
+**What it does not say.** Attendance counts people, not who they are: some newcomers may have come back while regulars stayed away. Only a club’s ticketing data can give a true return rate.
+
+Files: `results/study7_results.csv`, `study7_after.csv`, `study7_after_power.csv`, `study7_clubs.csv`, `study7_raw.csv`, `study7_matches.csv` (taken from Wikipedia, CC BY-SA 4.0).
 
 ---
 

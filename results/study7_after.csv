@@ -1,0 +1,23 @@
+analysis,matches,club_seasons,clubs,after,effect,low,high,at_this_moment
+Main,577,32,11,162.0,0.8982,0.7742,1.042,
+Expected crowd without the big match,577,32,11,162.0,0.8936,0.7364,1.1328,
+Shape: last match before,577,32,11,162.0,0.9236,0.8277,1.0305,33.0
+Shape: first match after,577,32,11,162.0,0.8533,0.7286,0.9994,51.0
+Shape: second and third after,577,32,11,162.0,0.8662,0.7283,1.0301,92.0
+Shape: later,577,32,11,162.0,0.8189,0.6661,1.0067,146.0
+Without full grounds,532,32,11,144.0,0.9048,0.7794,1.0504,
+Two matches or more on each side,510,24,8,109.0,0.8785,0.7479,1.032,
+2018/19 to 2021/22,246,8,7,35.0,0.8312,0.6098,1.133,
+2022/23 to 2025/26,331,24,8,127.0,0.9159,0.7876,1.0652,
+Without Arsenal,536,31,10,155.0,0.8941,0.7689,1.0397,
+Without Aston Villa,556,31,10,154.0,0.9188,0.7929,1.0647,
+Without Brighton & Hove Albion,520,28,10,137.0,0.8713,0.743,1.0218,
+Without Chelsea,522,30,10,149.0,0.918,0.7962,1.0584,
+Without Everton,515,28,10,145.0,0.8783,0.7573,1.0186,
+Without Liverpool,532,28,10,135.0,0.9344,0.806,1.0832,
+Without Manchester City,511,28,10,143.0,0.8667,0.7329,1.025,
+Without Manchester United,525,28,10,147.0,0.8537,0.7218,1.0098,
+Without Reading,563,30,10,155.0,0.9175,0.7917,1.0634,
+Without Tottenham Hotspur,528,27,10,143.0,0.8922,0.7531,1.0571,
+Without West Ham United,510,31,10,157.0,0.9251,0.7912,1.0817,
+Next season (exploratory),46,32,13,,1.2624,0.983,1.6211,
