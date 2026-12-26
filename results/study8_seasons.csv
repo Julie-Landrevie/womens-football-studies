@@ -1,0 +1,61 @@
+league,check,measure,pairs,clubs,r,low,high,inside_a_season,inside_low,inside_high
+WSL,,"worked share, attack",21,12,0.3754,-0.5321,0.7119,0.7755,0.5895,0.8583
+WSL,,"corners per match, attack",21,12,0.5991,0.0814,0.8102,0.8916,0.837,0.9293
+WSL,,"first contact, attack",21,12,-0.1229,-0.5167,0.2739,0.6156,0.4751,0.7247
+WSL,,"second ball, attack",21,12,-0.0488,-0.5954,0.3193,0.254,-0.3201,0.5558
+WSL,,"shot, attack",21,12,0.4605,-0.215,0.7817,0.4848,0.1675,0.7092
+WSL,,"xG, attack",21,12,0.1848,-0.4222,0.6021,0.5203,0.1936,0.7179
+WSL,,"goal, attack",21,12,-0.3538,-0.6142,-0.0468,0.2563,-0.3587,0.5257
+WSL,,"first contact, defence",21,12,0.2532,-0.2716,0.7035,-0.3718,-1.1138,0.135
+WSL,,"second ball, defence",21,12,0.1747,-0.2297,0.5083,0.2293,-0.3833,0.4525
+WSL,,"shot, defence",21,12,0.6686,0.1795,0.8833,-0.0092,-0.7352,0.3184
+WSL,,"xG, defence",21,12,0.6799,0.1049,0.8584,0.3862,-0.1132,0.5827
+WSL,,"goal, defence",21,12,0.5085,-0.0214,0.6829,0.2492,-0.2598,0.5181
+WSL,three years apart,"worked share, attack",10,10,-0.0698,-0.6059,0.5406,0.7755,0.5895,0.8583
+WSL,three years apart,"corners per match, attack",10,10,0.4785,0.1543,0.8242,0.8916,0.837,0.9293
+WSL,three years apart,"first contact, attack",10,10,-0.1504,-0.6957,0.491,0.6156,0.4751,0.7247
+WSL,three years apart,"second ball, attack",10,10,-0.0818,-0.6616,0.3511,0.254,-0.3201,0.5558
+WSL,three years apart,"shot, attack",10,10,0.4372,-0.3533,0.8105,0.4848,0.1675,0.7092
+WSL,three years apart,"xG, attack",10,10,0.3767,-0.4656,0.8043,0.5203,0.1936,0.7179
+WSL,three years apart,"goal, attack",10,10,0.1402,-0.5814,0.7022,0.2563,-0.3587,0.5257
+WSL,three years apart,"first contact, defence",10,10,0.554,-0.034,0.9142,-0.3718,-1.1138,0.135
+WSL,three years apart,"second ball, defence",10,10,0.2551,-0.7353,0.8679,0.2293,-0.3833,0.4525
+WSL,three years apart,"shot, defence",10,10,0.4919,-0.1807,0.8798,-0.0092,-0.7352,0.3184
+WSL,three years apart,"xG, defence",10,10,0.3203,-0.3447,0.7794,0.3862,-0.1132,0.5827
+WSL,three years apart,"goal, defence",10,10,-0.2702,-0.9073,0.302,0.2492,-0.2598,0.5181
+NWSL 2016-2019,,"not into the box, attack",27,11,-0.256,-0.4909,0.2003,0.6691,0.2583,0.8073
+NWSL 2016-2019,,"corners per match, attack",27,11,0.6516,0.1573,0.8455,0.7086,0.3315,0.8602
+NWSL 2016-2019,,"finds a team-mate, attack",27,11,0.4787,-0.3747,0.7641,0.6135,0.0276,0.8183
+NWSL 2016-2019,Western New York and North Carolina apart,"not into the box, attack",26,11,-0.2553,-0.4903,0.2007,0.6565,0.1524,0.8121
+NWSL 2016-2019,Western New York and North Carolina apart,"corners per match, attack",26,11,0.6043,0.1573,0.8199,0.7139,0.4165,0.8565
+NWSL 2016-2019,Western New York and North Carolina apart,"finds a team-mate, attack",26,11,0.3601,-0.3747,0.7508,0.6206,0.1527,0.821
+NWSL 2017-2026,,"shots from corners, attack",79,14,0.4858,0.0628,0.7378,0.5781,0.2217,0.7175
+NWSL 2017-2026,,"xG from corners, attack",79,14,0.3664,-0.018,0.6186,0.5112,0.1823,0.661
+NWSL 2017-2026,,"goals from corners, attack",79,14,0.0594,-0.175,0.2165,0.15,-0.2089,0.3485
+NWSL 2017-2026,,"xG from everything else, attack",79,14,0.6066,0.396,0.6986,0.7207,0.5799,0.7967
+NWSL 2017-2026,,"shots from corners, defence",79,14,0.4011,0.1382,0.5636,0.4621,0.2538,0.6222
+NWSL 2017-2026,,"xG from corners, defence",79,14,0.4063,0.1854,0.5518,0.3072,0.1219,0.4638
+NWSL 2017-2026,,"goals from corners, defence",79,14,0.0308,-0.1344,0.1989,0.0823,-0.1474,0.2845
+NWSL 2017-2026,,"xG from everything else, defence",79,14,0.5883,0.4395,0.6915,0.745,0.6194,0.8181
+NWSL 2017-2026,with 2016,"shots from corners, attack",88,16,0.4487,0.0398,0.7115,0.5624,0.2351,0.7186
+NWSL 2017-2026,with 2016,"xG from corners, attack",88,16,0.3138,-0.0413,0.5736,0.5014,0.1917,0.6541
+NWSL 2017-2026,with 2016,"goals from corners, attack",88,16,0.0463,-0.1894,0.1974,0.1401,-0.1823,0.3485
+NWSL 2017-2026,with 2016,"xG from everything else, attack",88,16,0.5898,0.3633,0.6935,0.73,0.5828,0.8047
+NWSL 2017-2026,with 2016,"shots from corners, defence",88,16,0.4015,0.156,0.571,0.4683,0.2642,0.6141
+NWSL 2017-2026,with 2016,"xG from corners, defence",88,16,0.4077,0.1736,0.5626,0.3038,0.1015,0.4339
+NWSL 2017-2026,with 2016,"goals from corners, defence",88,16,0.0775,-0.1165,0.2762,0.0795,-0.1492,0.299
+NWSL 2017-2026,with 2016,"xG from everything else, defence",88,16,0.5726,0.4118,0.6757,0.7458,0.6249,0.8173
+NWSL 2017-2026,two years apart,"shots from corners, attack",64,14,0.2574,0.008,0.427,0.5781,0.2217,0.7175
+NWSL 2017-2026,two years apart,"xG from corners, attack",64,14,0.0758,-0.1954,0.2845,0.5112,0.1823,0.661
+NWSL 2017-2026,two years apart,"goals from corners, attack",64,14,0.0063,-0.2687,0.2334,0.15,-0.2089,0.3485
+NWSL 2017-2026,two years apart,"xG from everything else, attack",64,14,0.2935,0.0138,0.4755,0.7207,0.5799,0.7967
+NWSL 2017-2026,two years apart,"shots from corners, defence",64,14,0.3023,0.1515,0.4241,0.4621,0.2538,0.6222
+NWSL 2017-2026,two years apart,"xG from corners, defence",64,14,0.0644,-0.1716,0.284,0.3072,0.1219,0.4638
+NWSL 2017-2026,two years apart,"goals from corners, defence",64,14,0.0528,-0.1709,0.2779,0.0823,-0.1474,0.2845
+NWSL 2017-2026,two years apart,"xG from everything else, defence",64,14,0.3354,0.1487,0.4751,0.745,0.6194,0.8181
+NWSL 2017-2026,other xG removed,"shots from corners, attack",79,14,0.3212,-0.0747,0.5851,,,
+NWSL 2017-2026,other xG removed,"xG from corners, attack",79,14,0.2884,-0.0465,0.5065,,,
+NWSL 2017-2026,other xG removed,"goals from corners, attack",79,14,-0.0055,-0.2129,0.1559,,,
+NWSL 2017-2026,other xG removed,"shots from corners, defence",79,14,0.2027,-0.0097,0.3679,,,
+NWSL 2017-2026,other xG removed,"xG from corners, defence",79,14,0.3432,0.1508,0.4681,,,
+NWSL 2017-2026,other xG removed,"goals from corners, defence",79,14,0.0247,-0.1631,0.1964,,,

@@ -11,9 +11,9 @@ Eight short studies on women’s football. Each one asks a question, uses open d
 | [5](#study-5--liga-f-does-passing-more-phase-by-phase-go-with-points) | In Liga F, does passing more go with more points? | Not within a team; between teams, unconfirmed |
 | [6](#study-6--five-womens-leagues-same-link-everywhere-same-style) | Do five leagues share the same link, and the same style? | The link is weak; style belongs to teams more than to leagues |
 | [7](#study-7--the-big-stadium-a-good-deal-for-womens-teams) | What does playing in the men’s stadium change? | Nearly five times the crowd; no visible change on the pitch, and no visible rise afterwards at the usual ground |
-| [8](#study-8--corners-what-can-be-trusted-after-one-season) | On corners, which numbers can be trusted after one season? | How a team plays them, not what they bring; corners played short bring fewer chances |
+| [8](#study-8--corners-what-can-be-trusted-after-one-season) | On corners, which numbers can be trusted after one season? | How a team plays them that season, not what they bring; goals from corners do not carry over to the next season |
 
-Data: **StatsBomb Open Data** (https://github.com/statsbomb/open-data), under the terms of the StatsBomb licence; study 7: **English Wikipedia** (CC BY-SA 4.0).
+Data: **StatsBomb Open Data** (https://github.com/statsbomb/open-data), under the terms of the StatsBomb licence; study 7: **English Wikipedia** (CC BY-SA 4.0); study 8, seasons: **American Soccer Analysis** (https://www.americansocceranalysis.com, CC BY-SA 4.0) and the **nwslR** package.
 
 ```bash
 pip install pandas numpy pytest
@@ -30,6 +30,8 @@ python scripts/study7_big_stadium.py        # study 7: stands and pitch
 python scripts/study7b_after.py             # study 7: crowds at the usual ground after the big stadium
 python scripts/study8_corners.py            # study 8: direct corners (~3 GB of events the first time)
 python scripts/study8b_short_corners.py     # study 8: short corners and all corners together
+bash scripts/study8d_fetch_nwsl.sh           # study 8: NWSL chances from corners, 2016-2026
+python scripts/study8d_seasons.py            # study 8: from one season to the next
 python scripts/study8c_influences.py        # study 8: risk, team, league, score, style, men (~4.5 GB more)
 python -m pytest -q tests
 ```
@@ -440,6 +442,32 @@ Same team, same score state (behind, level, ahead).
 - **Women and men**: more shots (35.6 against 30.2 per 100 corners), xG (3.8 against 2.9) and goals (4.0 against 2.9) in the women’s leagues. The men’s data are from 2015/16 and the women’s from 2018 to 2024, so the period may explain part of the gap.
 - **All together**, team, opponent, score and type of corner explain about 1.5% of the differences in xG from one corner to the next (0.6% for men).
 
+### 4. Does it come back the next season?
+
+![Link between one season and the next, for each measure](figures/study8_seasons.png)
+
+**Data.** Three sources, because only the WSL has several seasons in StatsBomb Open Data.
+- NWSL 2017–2026: shots, xG and goals from corners per match, from American Soccer Analysis (CC BY-SA 4.0). 1,322 matches, 79 pairs of consecutive seasons, 14 clubs. 2020 is left out (18 matches). 2016 is a check only: half as many shots are tagged “corner” as in later seasons.
+- NWSL 2016–2019: corners taken and corners sent into the box, from the `nwslR` package (GPL-3), whose authors collected them from the NWSL website. 445 matches, 27 pairs. Raw data are not republished here.
+- WSL 2018/19 to 2020/21: same measures as above, 21 pairs.
+
+**Method** (set before looking at the results; detail in `scripts/study8d_seasons.py`). Each season is a gap to the league average; the result is the correlation between a club’s gap and its gap the next season. Bootstrap over clubs.
+
+| Attack | From one season to the next | Inside a season |
+|---|---|---|
+| Goals from corners, NWSL | **0.06** [−0.18, 0.22] | 0.15 |
+| xG from corners, NWSL | 0.37 [−0.02, 0.62] | 0.51 |
+| Shots from corners, NWSL | 0.49 [0.06, 0.74] | 0.58 |
+| *xG from everything else, NWSL* | *0.61 [0.40, 0.70]* | *0.72* |
+| Corners not sent into the box, NWSL 2016–2019 | −0.26 [−0.49, 0.20] | 0.67 |
+| Share of worked corners, WSL | 0.38 [−0.53, 0.71] | 0.78 |
+| Corners won per match, NWSL 2016–2019 | 0.65 [0.16, 0.85] | 0.71 |
+
+- **A good season of goals from corners says almost nothing about the next one**, in attack or in defence (0.03 [−0.13, 0.20]).
+- **Chances from corners have some memory, less than the rest of the game**: xG and shots carry over in part, and part of that is the team’s general level. Two seasons later, little is left of the xG (0.08 [−0.20, 0.28]).
+- **How a team plays its corners describes this season**: no clear link with the next one. A new coach or a new taker could explain it; this was not tested.
+- **The first result is confirmed on independent data**: inside a season, goals from corners are far from reliable in the NWSL too (0.15), xG more so (0.51), still under 0.7.
+
 **Robustness.** Same reading with 5- and 12-second windows, with at least 60 corners per team, and in the WSL and the other leagues taken apart. For worked corners, same reading with an identical 20-second clock for every corner. A single model with team, opponent, score and end of match gives the same gaps (goals, women: −0.9 [−2.0, +0.1], less certain).
 
 **Limits.**
@@ -449,4 +477,4 @@ Same team, same score state (behind, level, ahead).
 - The 2019/20 WSL season was cut short. Penalties won on corners are not counted.
 - About 14 short corners per team and season: no reliability for short corners alone.
 
-Files: `results/study8_reliability.csv`, `study8_women_men_reliability.csv`, `study8_all_corners.csv`, `study8_checks.csv`, `study8_risk.csv`, `study8_keep.csv`, `study8_influence_*.csv`, `study8_one_model.csv`; one row per corner (women) in `study8_corners.csv.gz`.
+Files: `results/study8_reliability.csv`, `study8_women_men_reliability.csv`, `study8_all_corners.csv`, `study8_checks.csv`, `study8_risk.csv`, `study8_keep.csv`, `study8_influence_*.csv`, `study8_one_model.csv`, `study8_seasons.csv`, `study8_nwsl_team_seasons.csv` (from American Soccer Analysis, CC BY-SA 4.0); one row per corner (women) in `study8_corners.csv.gz`.
