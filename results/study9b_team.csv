@@ -1,0 +1,64 @@
+measure,estimate,low,high,p,p_holm,right_way,test,teams
+number,0.17893866428279875,0.03371255748823951,0.3323096686196184,0.02301376394156763,0.04602752788313526,False,same opponent possession,97
+"number, possession",0.20505885994671608,0.04710360531622886,0.3557406657414138,0.01240880233236152,0.03722640699708456,False,same opponent possession,97
+danger stopped,0.3360545927529649,0.16836677044003356,0.4677325976287314,1.5105096574023757e-05,9.063057944414253e-05,False,same opponent possession,97
+net value,0.172792619021765,0.013514837570614512,0.3396183379982323,0.03988987888036387,0.04602752788313526,False,same opponent possession,97
+actions against expected,-0.2674874755203951,-0.41730832166092163,-0.10117287924737667,0.001457582535013495,0.00583033014005398,True,same opponent possession,97
+dribbled past,0.3553039893430681,0.2110138875818389,0.4712963945884381,8.564032112252046e-08,5.994822478576432e-07,True,same opponent possession,97
+danger allowed in her zone,0.22845169274489902,0.0932374822098113,0.30774520565326674,5.543044428459272e-05,0.0002771522214229636,True,same opponent possession,97
+progressive passes,-0.520512245869181,-0.6156203529662398,-0.41229749063356896,7.630289733083939e-23,7.630289733083939e-23,True,same opponent possession,97
+xG conceded in the first half,0.47886137650537347,0.3489740529298426,0.5668575137822179,2.9051174706599135e-16,2.9051174706599135e-16,True,same opponent possession,97
+number,0.5202910798518994,0.3746551640489798,0.6400154240756537,2.2246725220887156e-14,8.898690088354862e-14,False,possession not taken into account,97
+"number, possession",-0.3912894514233022,-0.5401176463075814,-0.25327140693379446,6.998329286781445e-08,2.0994987860344335e-07,True,possession not taken into account,97
+danger stopped,0.6580614547184622,0.5498755301221914,0.7453393242910638,8.977959012859372e-36,5.386775407715623e-35,False,possession not taken into account,97
+net value,0.532503525883642,0.38326719095825795,0.6410017858377085,8.866122258934952e-16,4.433061129467476e-15,False,possession not taken into account,97
+actions against expected,-0.64647532095006,-0.7335245676000149,-0.5470858376426061,2.1383354321065005e-37,1.4968348024745504e-36,True,possession not taken into account,97
+dribbled past,0.16041035378182913,-0.00825254676892024,0.3032085570870062,0.042958121504186174,0.042958121504186174,True,possession not taken into account,97
+danger allowed in her zone,0.23900017827601405,0.11613065968766555,0.34770748585016337,0.00012517953275575496,0.0002503590655115099,True,possession not taken into account,97
+progressive passes,-0.7434211761272487,-0.8069792323959282,-0.6776355813553873,5.355234502243844e-105,5.355234502243844e-105,True,possession not taken into account,97
+xG conceded in the first half,0.7087046488548239,0.608072002531331,0.7741107406159488,1.0607343895408218e-60,1.0607343895408218e-60,True,possession not taken into account,97
+number,0.2278430642624942,,,,,False,"same opponent possession, WSL",47
+"number, possession",0.25613901773349473,,,,,False,"same opponent possession, WSL",47
+danger stopped,0.35138052855378216,,,,,False,"same opponent possession, WSL",47
+net value,0.16411829695070487,,,,,False,"same opponent possession, WSL",47
+actions against expected,-0.2888471543811324,,,,,True,"same opponent possession, WSL",47
+dribbled past,0.3932944153966763,,,,,True,"same opponent possession, WSL",47
+danger allowed in her zone,0.20962975525325447,,,,,True,"same opponent possession, WSL",47
+progressive passes,-0.5894984761092398,,,,,True,"same opponent possession, WSL",47
+xG conceded in the first half,0.5115912659579847,,,,,True,"same opponent possession, WSL",47
+number,-0.0262694328002952,,,,,True,"same opponent possession, Frauen-Bundesliga",12
+"number, possession",-0.029008664157601047,,,,,True,"same opponent possession, Frauen-Bundesliga",12
+danger stopped,0.4052637387711553,,,,,False,"same opponent possession, Frauen-Bundesliga",12
+net value,0.19921912802882796,,,,,False,"same opponent possession, Frauen-Bundesliga",12
+actions against expected,-0.1917578968574561,,,,,True,"same opponent possession, Frauen-Bundesliga",12
+dribbled past,0.27259942963547246,,,,,True,"same opponent possession, Frauen-Bundesliga",12
+danger allowed in her zone,0.3899824604660058,,,,,True,"same opponent possession, Frauen-Bundesliga",12
+progressive passes,-0.4288692178159654,,,,,True,"same opponent possession, Frauen-Bundesliga",12
+xG conceded in the first half,0.4972744358240173,,,,,True,"same opponent possession, Frauen-Bundesliga",12
+number,0.38383971606643785,,,,,False,"same opponent possession, Liga F",16
+"number, possession",0.4137331344876101,,,,,False,"same opponent possession, Liga F",16
+danger stopped,0.4374149775435966,,,,,False,"same opponent possession, Liga F",16
+net value,0.21707551537293113,,,,,False,"same opponent possession, Liga F",16
+actions against expected,-0.37079454955734165,,,,,True,"same opponent possession, Liga F",16
+dribbled past,0.4607020350826001,,,,,True,"same opponent possession, Liga F",16
+danger allowed in her zone,0.19204878635183964,,,,,True,"same opponent possession, Liga F",16
+progressive passes,-0.5189423061023242,,,,,True,"same opponent possession, Liga F",16
+xG conceded in the first half,0.500481994973065,,,,,True,"same opponent possession, Liga F",16
+number,-0.14827605304543462,,,,,True,"same opponent possession, Serie A",10
+"number, possession",-0.11583913356837851,,,,,True,"same opponent possession, Serie A",10
+danger stopped,0.02244971796895798,,,,,False,"same opponent possession, Serie A",10
+net value,0.07448041210443607,,,,,False,"same opponent possession, Serie A",10
+actions against expected,-0.3495748637522087,,,,,True,"same opponent possession, Serie A",10
+dribbled past,0.4357710279335668,,,,,True,"same opponent possession, Serie A",10
+danger allowed in her zone,0.20150237890256362,,,,,True,"same opponent possession, Serie A",10
+progressive passes,-0.15459973563620788,,,,,True,"same opponent possession, Serie A",10
+xG conceded in the first half,0.1492514246872687,,,,,True,"same opponent possession, Serie A",10
+number,0.06205353662394743,,,,,False,"same opponent possession, NWSL",12
+"number, possession",0.04158273924679344,,,,,False,"same opponent possession, NWSL",12
+danger stopped,0.23045703268100193,,,,,False,"same opponent possession, NWSL",12
+net value,0.34508785102871387,,,,,False,"same opponent possession, NWSL",12
+actions against expected,-0.06349540446604904,,,,,True,"same opponent possession, NWSL",12
+dribbled past,-0.1127347571910972,,,,,False,"same opponent possession, NWSL",12
+danger allowed in her zone,0.4141366147327724,,,,,True,"same opponent possession, NWSL",12
+progressive passes,-0.39769854566409435,,,,,True,"same opponent possession, NWSL",12
+xG conceded in the first half,0.43882702386128414,,,,,True,"same opponent possession, NWSL",12

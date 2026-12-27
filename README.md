@@ -12,7 +12,7 @@ Nine short studies on women’s football. Each one asks a question, uses open da
 | [6](#study-6--five-womens-leagues-same-link-everywhere-same-style) | Do five leagues share the same link, and the same style? | The link is weak; style belongs to teams more than to leagues |
 | [7](#study-7--the-big-stadium-a-good-deal-for-womens-teams) | What does playing in the men’s stadium change? | Nearly five times the crowd; no visible change on the pitch, and no visible rise afterwards at the usual ground |
 | [8](#study-8--corners-what-can-be-trusted-after-one-season) | On corners, which numbers can be trusted after one season? | How a team plays them that season, not what they bring; goals from corners do not carry over to the next season |
-| [9](#study-9--defensive-actions-count-them-or-value-them) | Does valuing defensive actions tell players apart sooner than counting them? | No, in none of the eight league seasons: about 840 minutes for the count, 4,600 for the value |
+| [9](#study-9--defensive-actions-count-them-or-value-them) | Is it better to count defensive actions or to value them, and does either say who defends better? | Counting is reliable sooner (840 minutes against 4,600), but neither says who defends better: selected defenders make fewer actions |
 
 Data: **StatsBomb Open Data** (https://github.com/statsbomb/open-data), under the terms of the StatsBomb licence; study 7: **English Wikipedia** (CC BY-SA 4.0); study 8, seasons: **American Soccer Analysis** (https://www.americansocceranalysis.com, CC BY-SA 4.0) and the **nwslR** package.
 
@@ -35,6 +35,7 @@ bash scripts/study8d_fetch_nwsl.sh           # study 8: NWSL chances from corner
 python scripts/study8d_seasons.py            # study 8: from one season to the next
 python scripts/study8c_influences.py        # study 8: risk, team, league, score, style, men (~4.5 GB more)
 python scripts/study9_defensive_value.py    # study 9: model, values, reliability (~2.5 GB, 10 to 20 min of computing)
+python scripts/study9b_validity.py          # study 9: which measure is right? (after the previous one)
 python -m pytest -q tests
 ```
 
@@ -539,10 +540,38 @@ Files: `results/study8_reliability.csv`, `study8_women_men_reliability.csv`, `st
 - Same reading for each role, with 600 or 1,500 minutes, with each team’s level removed, with a model that only knows where the ball is (net value 0.53), and with every action kept, own team on the ball included.
 - Added after the main result: with half of a player’s matches, **the number of actions announces the net value of the other half better than the net value itself** (0.36 against 0.28, gap [0.03, 0.12]).
 
-**For a staff.** Over a season, start from the number of actions for the role; keep the value for reading single moments, not for ranking players.
+### 4. Reliable, but is it right?
 
-**Limits.** Reliable means that it repeats, not that it is right: a high number can also come from a team that defends a lot or from poor positioning, and removing the team’s level is only a partial answer. Events do not see what was prevented (position, dissuasion). This is one value model among others; richer data (tracking) could do better. One season per league outside the WSL. Two halves of the same season share the same team and coach.
+![Defenders selected for a major tournament compared with the others, for each measure](figures/study9_right_measure.png)
+
+A measure can repeat and still say nothing about quality. There is no perfect reference for “defends well”, so two criteria were set before looking at the results, on seven measures: the four above and three aimed at quality.
+- *Actions against expected*: her actions compared with what other players in the same position make when facing the same number of opponent balls in the same zones (an idea close to Hudl StatsBomb’s Defensive Responsibility, not their model).
+- *Dribbled past*, per 30 minutes of opponent possession.
+- *Danger allowed in her zone*: what opponents add to their chance of scoring in the zones her position usually covers, against the league average.
+
+**Criterion 1, selection.** 329 centre-backs and full-backs from qualified countries, 56 of them selected for the next World Cup or Euro; same country, tournament and role. Gap between selected and other players, in standard deviations.
+**Criterion 2, team.** 97 team-seasons: link between the measure in half of the matches and the xG conceded in the other half, at equal opponent possession.
+
+| Measure | Selected against others | Same, strength of the club removed | Link with xG conceded | Points the right way on both? |
+|---|---|---|---|---|
+| Number of actions | **−0.45** [−0.69, −0.20] | 0.08 [−0.22, 0.37] | +0.18 [0.03, 0.33] | No |
+| Number, adjusted for possession | +0.53 [0.26, 0.82] | 0.05 [−0.31, 0.39] | +0.21 [0.05, 0.36] | No |
+| Danger stopped | −1.02 [−1.25, −0.81] | −0.03 [−0.27, 0.23] | +0.34 [0.17, 0.47] | No |
+| Net value | −0.67 [−0.93, −0.44] | 0.09 [−0.19, 0.39] | +0.17 [0.01, 0.34] | No |
+| **Actions against expected** | **+1.30** [0.93, 1.68] | 0.17 [−0.13, 0.47] | **−0.27** [−0.42, −0.10] | **Yes** |
+| Dribbled past (less is better) | −0.28 [−0.56, 0.01] | −0.03 [−0.38, 0.31] | +0.36 [0.21, 0.47] | Yes |
+| Danger allowed (less is better) | −0.41 [−0.72, −0.06] | 0.17 [−0.23, 0.59] | +0.23 [0.09, 0.31] | Yes, but reliability 0.01 for a player |
+| *Control: progressive passes* | *+1.39 [1.03, 1.72]* | *0.21 [−0.13, 0.53]* | *−0.52 [−0.62, −0.41]* | |
+
+- **Making more defensive actions is not a sign of a better defender.** Selected defenders make fewer of them, and teams that make more concede more. Net value and danger stopped have the same defect: they grow with the danger a team faces.
+- **The best candidate compares her actions with what her zones ask for.** It points the right way in all five leagues on both criteria, and it is reliable (0.80 over a season).
+- **None of them is shown to separate a player from her club.** Once the strength of the club is removed, every gap disappears, even for the passes used as a control. The same holds between defenders of the same club (109 players, added afterwards). Smaller gaps, up to about 0.5 standard deviation, cannot be ruled out.
+- xG conceded while a player is on the pitch was tried first: once her team is taken into account, nothing repeats. It cannot be used to judge a player.
+
+**For a staff.** Do not rank defenders by their number of actions. Use it to describe a role and a workload; to compare players, start from actions against expected in their zones, read the club’s level next to it, and finish on video.
+
+**Limits.** Selection judges the whole player (attack, reputation, club), not only her defending, and it leans on few players in some leagues (4 selected defenders in Liga F and in the NWSL). The measures against expected favour teams that dominate; equal possession only corrects part of it. Events do not see what was prevented (position, dissuasion). This is one value model among others; richer data (tracking) could do better. One season per league outside the WSL. Two halves of the same season share the same team and coach.
 
 **Related work.** Bischofberger, Ma et al., “Blame is easier than praise” (arXiv 2606.19931), compare defensive measures from tracking data, including the Frauen-Bundesliga 2023/24. Merhej et al. (arXiv 2106.01786) value tackles and interceptions by the threat they stop, close to “danger stopped” here. Decroos et al. introduced VAEP.
 
-Files: `results/study9_reliability.csv`, `study9_next_season.csv`, `study9_best_guess.csv`, `study9_leagues.csv`, `study9_model.csv`.
+Files: `results/study9_reliability.csv`, `study9_next_season.csv`, `study9_best_guess.csv`, `study9_leagues.csv`, `study9_model.csv`, `study9b_reliability.csv`, `study9b_selection.csv`, `study9b_team.csv`.
