@@ -1,6 +1,6 @@
 # Women’s football studies
 
-Eight short studies on women’s football. Each one asks a question, uses open data, gives an answer with its 95% confidence interval, states its limits, and is published even when the result is null.
+Nine short studies on women’s football. Each one asks a question, uses open data, gives an answer with its 95% confidence interval, states its limits, and is published even when the result is null.
 
 | Study | Question | Short answer |
 |---|---|---|
@@ -12,11 +12,12 @@ Eight short studies on women’s football. Each one asks a question, uses open d
 | [6](#study-6--five-womens-leagues-same-link-everywhere-same-style) | Do five leagues share the same link, and the same style? | The link is weak; style belongs to teams more than to leagues |
 | [7](#study-7--the-big-stadium-a-good-deal-for-womens-teams) | What does playing in the men’s stadium change? | Nearly five times the crowd; no visible change on the pitch, and no visible rise afterwards at the usual ground |
 | [8](#study-8--corners-what-can-be-trusted-after-one-season) | On corners, which numbers can be trusted after one season? | How a team plays them that season, not what they bring; goals from corners do not carry over to the next season |
+| [9](#study-9--defensive-actions-count-them-or-value-them) | Does valuing defensive actions tell players apart sooner than counting them? | No, in none of the eight league seasons: about 840 minutes for the count, 4,600 for the value |
 
 Data: **StatsBomb Open Data** (https://github.com/statsbomb/open-data), under the terms of the StatsBomb licence; study 7: **English Wikipedia** (CC BY-SA 4.0); study 8, seasons: **American Soccer Analysis** (https://www.americansocceranalysis.com, CC BY-SA 4.0) and the **nwslR** package.
 
 ```bash
-pip install pandas numpy pytest
+pip install pandas numpy pytest scikit-learn
 python scripts/study2_set_pieces.py         # downloads the events (cached in data/) and computes
 python scripts/study2_differences.py        # gaps between groups, 95% CI
 python scripts/study3_penalties.py          # study 3 (reads the shots extracted by study 2)
@@ -33,6 +34,7 @@ python scripts/study8b_short_corners.py     # study 8: short corners and all cor
 bash scripts/study8d_fetch_nwsl.sh           # study 8: NWSL chances from corners, 2016-2026
 python scripts/study8d_seasons.py            # study 8: from one season to the next
 python scripts/study8c_influences.py        # study 8: risk, team, league, score, style, men (~4.5 GB more)
+python scripts/study9_defensive_value.py    # study 9: model, values, reliability (~2.5 GB, 10 to 20 min of computing)
 python -m pytest -q tests
 ```
 
@@ -478,3 +480,69 @@ Same team, same score state (behind, level, ahead).
 - About 14 short corners per team and season: no reliability for short corners alone.
 
 Files: `results/study8_reliability.csv`, `study8_women_men_reliability.csv`, `study8_all_corners.csv`, `study8_checks.csv`, `study8_risk.csv`, `study8_keep.csv`, `study8_influence_*.csv`, `study8_one_model.csv`, `study8_seasons.csv`, `study8_nwsl_team_seasons.csv` (from American Soccer Analysis, CC BY-SA 4.0); one row per corner (women) in `study8_corners.csv.gz`.
+
+---
+
+## Study 9 — Defensive actions: count them or value them?
+
+![Reliability of defensive actions, counted and valued, in eight league seasons](figures/study9_reliability.png)
+
+**Question.** Study 1 showed that defensive actions need far more minutes than passes before they describe a player. A clearance on the line is worth more than one in midfield: if each action is given a value, does the measure become reliable sooner?
+
+**Short answer.** No. In each of the eight league seasons, the plain number of actions is more reliable than their value.
+
+**Data.** StatsBomb Open Data: WSL 2018/19, 2019/20, 2020/21 and 2023/24, Frauen-Bundesliga, Liga F and Serie A 2023/24, NWSL 2023. 1,096 matches, 1,106 player-seasons of at least 900 minutes, goalkeepers left out. **The French league is missing**: there are no open event data for it.
+
+**Method** (set before looking at the results).
+1. *Actions*: tackles, interceptions, ball recoveries, clearances and blocks, when the opponent was on the ball just before. Pressures are left out: they are already reliable in about 300 minutes (study 1) and would outweigh everything else.
+2. *Model*: the chance that the team on the ball scores, and that it concedes, within the next 10 ball actions. Each league is valued by a model trained on the other competitions only. On average it predicts 1.27% to 1.41% depending on the league, against 1.30% to 1.43% observed in xG.
+3. *Four measures on the same actions*: number per 90; number per 30 minutes of opponent possession; **danger stopped** per 90 (the opponent’s chance of scoring just before); **net value** per 90 (what the action changes in the chances to score and concede, in the spirit of [VAEP](https://github.com/ML-KULeuven/socceraction)). Main comparison: number against net value.
+4. *Reliability*: matches of each player split at random into two halves, 200 times; correlation between halves, brought to a full season (Spearman-Brown). Each player is compared with the same role (centre-back, full-back, midfielder, forward) in the same league and season. 95% intervals by bootstrap over players.
+5. *Control*: net values shuffled between actions of the same type. This is what the number of actions gives once noise is added, with no information on the player.
+
+### 1. All leagues together
+
+![Minutes needed to reach a reliability of 0.7](figures/study9_minutes.png)
+
+| Per 90, same role | Reliability over a season | Minutes for 0.7 |
+|---|---|---|
+| **Number of actions** | **0.81** [0.79, 0.83] | **840** [750, 980] |
+| Number, adjusted for opponent possession | 0.79 [0.77, 0.81] | 960 [850, 1,100] |
+| Danger stopped | 0.73 [0.69, 0.76] | 1,330 [1,160, 1,620] |
+| **Net value** | **0.44** [0.37, 0.51] | **4,580** [3,490, 6,270] |
+| *Net values shuffled at random* | *0.37 [0.33, 0.41]* | *6,080* |
+
+- **The net value of a player’s actions needs about five times more minutes** than their number: more than two full 22-match seasons.
+- **It says little beyond the number.** The average value of one action hardly repeats (0.17 [0.07, 0.26]), and shuffled values do nearly as well.
+- **Why.** Ten per cent of the actions carry about half of the value, and what follows an action also depends on team-mates, opponents and luck.
+- **Danger stopped** does better than net value: it depends on where the action happens, not on what follows. It is still behind the number.
+
+### 2. Between seasons and between leagues
+
+| League season | Players | Number | Net value | Number, over 1,000 minutes |
+|---|---|---|---|---|
+| WSL 2018/19 | 113 | 0.79 [0.74, 0.84] | 0.54 [0.39, 0.64] | 0.72 [0.66, 0.78] |
+| WSL 2019/20 (stopped early) | 99 | 0.79 [0.73, 0.85] | 0.59 [0.40, 0.69] | 0.76 [0.70, 0.83] |
+| WSL 2020/21 | 135 | 0.78 [0.73, 0.84] | 0.38 [0.19, 0.49] | 0.71 [0.65, 0.78] |
+| WSL 2023/24 | 140 | 0.80 [0.75, 0.85] | 0.47 [0.23, 0.66] | 0.73 [0.67, 0.80] |
+| Frauen-Bundesliga 2023/24 | 131 | 0.86 [0.82, 0.89] | 0.56 [0.43, 0.69] | 0.80 [0.76, 0.84] |
+| Liga F 2023/24 | 226 | 0.83 [0.79, 0.86] | 0.29 [0.10, 0.43] | 0.73 [0.68, 0.77] |
+| Serie A 2023/24 | 130 | 0.83 [0.77, 0.87] | 0.32 [0.12, 0.49] | 0.75 [0.68, 0.80] |
+| NWSL 2023 | 132 | 0.76 [0.67, 0.81] | 0.23 [−0.10, 0.38] | 0.67 [0.56, 0.73] |
+
+- **The number is stable from one WSL season to another** (0.78 to 0.80) and passes 0.7 in every league. The net value never does, and moves a lot: 0.23 to 0.59.
+- At equal minutes, the leagues are close for the number (0.67 to 0.80); the Frauen-Bundesliga is the highest and the NWSL the lowest.
+- **From one season to the next** (WSL, 120 pairs, 82 players): number 0.58 [0.40, 0.72], net value 0.35 [0.08, 0.56]. Same order, but the gap is not proven here ([−0.48, 0.01]).
+
+### 3. Checks
+
+- Same reading for each role, with 600 or 1,500 minutes, with each team’s level removed, with a model that only knows where the ball is (net value 0.53), and with every action kept, own team on the ball included.
+- Added after the main result: with half of a player’s matches, **the number of actions announces the net value of the other half better than the net value itself** (0.36 against 0.28, gap [0.03, 0.12]).
+
+**For a staff.** Over a season, start from the number of actions for the role; keep the value for reading single moments, not for ranking players.
+
+**Limits.** Reliable means that it repeats, not that it is right: a high number can also come from a team that defends a lot or from poor positioning, and removing the team’s level is only a partial answer. Events do not see what was prevented (position, dissuasion). This is one value model among others; richer data (tracking) could do better. One season per league outside the WSL. Two halves of the same season share the same team and coach.
+
+**Related work.** Bischofberger, Ma et al., “Blame is easier than praise” (arXiv 2606.19931), compare defensive measures from tracking data, including the Frauen-Bundesliga 2023/24. Merhej et al. (arXiv 2106.01786) value tackles and interceptions by the threat they stop, close to “danger stopped” here. Decroos et al. introduced VAEP.
+
+Files: `results/study9_reliability.csv`, `study9_next_season.csv`, `study9_best_guess.csv`, `study9_leagues.csv`, `study9_model.csv`.
