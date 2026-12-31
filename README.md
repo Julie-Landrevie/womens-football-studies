@@ -1,6 +1,6 @@
 # Women’s football studies
 
-Nine short studies on women’s football. Each one asks a question, uses open data, gives an answer with its 95% confidence interval, states its limits, and is published even when the result is null.
+Ten short studies on women’s football. Each one asks a question, uses open data, gives an answer with its 95% confidence interval, states its limits, and is published even when the result is null.
 
 | Study | Question | Short answer |
 |---|---|---|
@@ -13,6 +13,7 @@ Nine short studies on women’s football. Each one asks a question, uses open da
 | [7](#study-7--the-big-stadium-a-good-deal-for-womens-teams) | What does playing in the men’s stadium change? | Nearly five times the crowd; no visible change on the pitch, and no visible rise afterwards at the usual ground |
 | [8](#study-8--corners-what-can-be-trusted-after-one-season) | On corners, which numbers can be trusted after one season? | How a team plays them that season, not what they bring; goals from corners do not carry over to the next season |
 | [9](#study-9--defensive-actions-count-them-or-value-them) | Is it better to count defensive actions or to value them, and does either say who defends better? | Counting is reliable sooner (840 minutes against 4,600), but neither says who defends better: selected defenders make fewer actions |
+| [10](#study-10--when-a-player-changes-club-which-statistics-follow-her) | When a player changes club, which statistics follow her? | Completed passes and carries mostly take the level of the new team; dribbles, tackles and duels do not depend on the team’s level |
 
 Data: **StatsBomb Open Data** (https://github.com/statsbomb/open-data), under the terms of the StatsBomb licence; study 7: **English Wikipedia** (CC BY-SA 4.0); study 8, seasons: **American Soccer Analysis** (https://www.americansocceranalysis.com, CC BY-SA 4.0) and the **nwslR** package.
 
@@ -36,6 +37,7 @@ python scripts/study8d_seasons.py            # study 8: from one season to the n
 python scripts/study8c_influences.py        # study 8: risk, team, league, score, style, men (~4.5 GB more)
 python scripts/study9_defensive_value.py    # study 9: model, values, reliability (~2.5 GB, 10 to 20 min of computing)
 python scripts/study9b_validity.py          # study 9: which measure is right? (after the previous one)
+python scripts/study10_portability.py       # study 10: players in two clubs (~3.5 GB, 10 min of computing)
 python -m pytest -q tests
 ```
 
@@ -549,7 +551,7 @@ A measure can repeat and still say nothing about quality. There is no perfect re
 - *Dribbled past*, per 30 minutes of opponent possession.
 - *Danger allowed in her zone*: what opponents add to their chance of scoring in the zones her position usually covers, against the league average.
 
-**Criterion 1, selection.** 329 centre-backs and full-backs from qualified countries, 56 of them selected for the next World Cup or Euro; same country, tournament and role. Gap between selected and other players, in standard deviations.
+**Criterion 1, selection.** 329 player-seasons of centre-backs and full-backs from qualified countries (277 players), 56 of them followed by a selection for the next World Cup or Euro (47 players); same country, tournament and role. Gap between selected and other players, in standard deviations.
 **Criterion 2, team.** 97 team-seasons: link between the measure in half of the matches and the xG conceded in the other half, at equal opponent possession.
 
 | Measure | Selected against others | Same, strength of the club removed | Link with xG conceded | Points the right way on both? |
@@ -565,7 +567,7 @@ A measure can repeat and still say nothing about quality. There is no perfect re
 
 - **Making more defensive actions is not a sign of a better defender.** Selected defenders make fewer of them, and teams that make more concede more. Net value and danger stopped have the same defect: they grow with the danger a team faces.
 - **The best candidate compares her actions with what her zones ask for.** It points the right way in all five leagues on both criteria, and it is reliable (0.80 over a season).
-- **None of them is shown to separate a player from her club.** Once the strength of the club is removed, every gap disappears, even for the passes used as a control. The same holds between defenders of the same club (109 players, added afterwards). Smaller gaps, up to about 0.5 standard deviation, cannot be ruled out.
+- **None of them is shown to separate a player from her club.** Once the strength of the club is removed, every gap disappears, even for the passes used as a control. The same holds between defenders of the same club (107 players, added afterwards). Smaller gaps, up to about 0.5 standard deviation, cannot be ruled out.
 - xG conceded while a player is on the pitch was tried first: once her team is taken into account, nothing repeats. It cannot be used to judge a player.
 
 **For a staff.** Do not rank defenders by their number of actions. Use it to describe a role and a workload; to compare players, start from actions against expected in their zones, read the club’s level next to it, and finish on video.
@@ -575,3 +577,80 @@ A measure can repeat and still say nothing about quality. There is no perfect re
 **Related work.** Bischofberger, Ma et al., “Blame is easier than praise” (arXiv 2606.19931), compare defensive measures from tracking data, including the Frauen-Bundesliga 2023/24. Merhej et al. (arXiv 2106.01786) value tackles and interceptions by the threat they stop, close to “danger stopped” here. Decroos et al. introduced VAEP.
 
 Files: `results/study9_reliability.csv`, `study9_next_season.csv`, `study9_best_guess.csv`, `study9_leagues.csv`, `study9_model.csv`, `study9b_reliability.csv`, `study9b_selection.csv`, `study9b_team.csv`.
+
+---
+
+## Study 10 — When a player changes club, which statistics follow her?
+
+![Share of the gap between her old and new teammates found in her own numbers](figures/study10_share_taken.png)
+
+**Question.** Study 1 says that most per-90 statistics repeat over a season, but not whether they describe the player or her team. Study 9 ended on the same doubt. A player seen in two teams helps to answer: what is hers should follow her.
+
+**Short answer.** On passes and carries, a player who moves mostly takes the level of her new team. Dribbles, tackles, interceptions and duels are different: teammates hardly look alike on them, so there is no team level to take. I had announced that passing and carrying would follow the player better than defending: **this is not confirmed**.
+
+**Data.** StatsBomb Open Data, every open women’s competition: 9 league seasons (WSL ×4, NWSL ×2, Frauen-Bundesliga, Liga F, Serie A) and 4 tournaments (World Cup 2019 and 2023, Euro 2022 and 2025); 1,310 matches. Clubs are matched by identifier, because some change name during a season. **The French league is missing.**
+
+**Method** (set before looking at the results).
+1. *Statistics*: the 24 of study 1 and five defensive measures of study 9, all reported. Each one is a gap to the same role (centre-back, full-back, midfielder, forward) in the same competition.
+2. *Main test, the share taken from the new team*: 107 players and 194 pairs of seasons in two clubs, at least 600 minutes in each. How much of the change of level between her old and new teammates shows up in her own numbers? **0: the statistic stays hers. 1: she takes the level of the team.** Noise is removed by comparing different matches (random halves) and different teammates (random groups), 100 times.
+3. *Second test*: players who stayed (255 pairs) against players who left (189), weighted to have the same time between the two seasons, by family of statistics (Holm correction over five).
+4. *Third test*: club season (900 minutes) against the tournament that follows (180 minutes), 131 players.
+5. 95% intervals by bootstrap over players.
+
+Why the second test is not the main one: on simulated data with the real pairs, it would see a team effect of 20% only 23 times out of 100.
+
+### 1. Passes and carries mostly take the level of the new team
+
+The share only makes sense when teammates look alike. *Teammates alike* is the part of the true differences between players that teammates have in common.
+
+| Per 90, same role | Teammates alike | Share taken from the new team |
+|---|---|---|
+| **Completed passes** | 0.67 | **0.82** [0.67, 0.98] |
+| Carries | 0.65 | 0.72 [0.55, 0.91] |
+| Passes attempted | 0.61 | 0.70 [0.53, 0.87] |
+| Progressive passes | 0.47 | 0.51 [0.27, 0.77] |
+| Defensive actions against expected | 0.45 | 0.87 [0.59, 1.21] |
+| Danger stopped | 0.42 | 0.92 [0.56, 1.26] |
+| Net defensive value | 0.30 | 0.88 [0.28, 1.69] |
+| xG (non-penalty) | 0.28 | 0.98 [0.47, 1.55] |
+| Shot assists | 0.25 | 0.73 [0.16, 1.36] |
+| Shots (non-penalty) | 0.22 | 0.55 [0.08, 1.12] |
+| Passes into the box | 0.20 | 0.47 [−0.10, 1.05] |
+| Pressures 0.14, clearances 0.18, progressive carries 0.17 | below 0.20 | too uncertain to read |
+| Dribbles, tackles, interceptions, recoveries, blocks, aerial duels, fouls, ball losses, long passes, crosses | below 0.10 | no team level to take |
+
+- **In plain numbers.** The third of the moves towards the teams with the highest passing level: +9.8 completed passes per 90 against the same role, and 85% of the players go up. The third towards the lowest: −8.2, and 18% go up. For tackles, the difference between the two thirds is under 0.4 per 90.
+- **Progressive passes keep more of the player** than completed passes do: about half.
+- **The best defensive candidate of study 9 belongs largely to the club.** Actions against expected were the most promising measure; nearly nine tenths of the gap between clubs shows up in the player who moves. This fits what study 9 found: no measure separates a player from her club.
+- The reading limit of 0.20 was chosen after seeing the results. The full table is in `results/study10_share_taken.csv`.
+
+### 2. Stayed or left
+
+![Link between two seasons, for players who stayed and players who left](figures/study10_stayed_left.png)
+
+| Family | Stayed | Left | Gap | Holm p | Club against national team |
+|---|---|---|---|---|---|
+| Carrying | 0.87 [0.75, 0.98] | 0.64 [0.55, 0.73] | **0.23** [0.08, 0.37] | 0.008 | 0.63 [0.54, 0.74] |
+| Passing | 0.76 [0.67, 0.83] | 0.59 [0.46, 0.69] | **0.17** [0.06, 0.32] | 0.046 | 0.69 [0.57, 0.80] |
+| Attacking | 0.82 [0.74, 0.90] | 0.64 [0.48, 0.78] | 0.19 [0.04, 0.35] | 0.061 | 0.63 [0.46, 0.87] |
+| Duels and fouls | 0.82 [0.71, 0.95] | 0.70 [0.60, 0.80] | 0.12 [−0.02, 0.26] | 0.19 | 0.83 [0.70, 0.99] |
+| Defending | 0.72 [0.60, 0.84] | 0.65 [0.55, 0.73] | 0.08 [−0.07, 0.22] | 0.27 | 0.72 [0.58, 0.91] |
+
+- **A clear loss after a move for carrying and passing**; not proven for the others. A larger sample could change that for attacking.
+- **After a move, the families end up close to each other** (0.59 to 0.70). Defending against passing and carrying: 0.03 [−0.08, 0.15]. No family is shown to travel better than another.
+- A move does not erase a player: about 0.6 to 0.7 of the profile is still there, and the same order of magnitude holds with the national team.
+
+### 3. Checks
+
+- **Placebo**: with teammates taken from other clubs of the same leagues, the share falls to about 0 (−0.08 for completed passes).
+- **Same reading** (completed passes and carries, or their families) with the same role in both clubs, 900 or 450 minutes, moves within the same league, three years at most, one move per player. Moves to another league (42 pairs) are too few to conclude.
+- **Added after the results.** *Players who stayed while their team changed* have not chosen a new club: the share is 1.00 [0.57, 1.40] for completed passes and 0.90 [0.26, 1.51] for carries. *WSL only*, since nearly all players who stayed are in the WSL: the gap between stayed and left is at least as large (passing 0.25 [0.10, 0.41], carrying 0.25 [0.09, 0.42]).
+- A plain regression written separately, without any noise correction, gives 0.80 for completed passes, 0.72 for carries and 0.47 for progressive passes.
+
+**For recruitment.** Read passing and carrying volumes together with the level of the club they come from: a large part of them will not travel. Compare them with the numbers of her teammates before comparing them with those of another player. On dribbles, tackles and duels the club’s level says little, which does not make them certain: they also move from one season to the next.
+
+**Limits.** Players who move are not drawn at random: a player who improves may join a stronger team, and part of the share taken could come from there; the check on players who stayed goes against it, without ruling it out. One mover in four changes role. Many moves are three years apart or more, with possible clubs in between. The team level is measured on teammates of all roles. The 95% intervals are wide for a single statistic. Tournaments are short (about 300 minutes per player) and opponents uneven. This describes volumes and styles, not quality.
+
+**Related work.** SkillCorner (2023) made the comparison for the off-ball runs of centre-forwards in 30 competitions, players who stayed against players who moved. Franks et al. (arXiv 1609.09830) set the framework to separate signal, stability and noise in sports metrics. *Transfer Portal* (arXiv 2201.11533) and Shaikh (doi 10.1177/22150218261481583) forecast performance after a transfer. Thanks to Alex Marin Felices, whose reply started this study.
+
+Files: `results/study10_share_taken.csv`, `study10_team_level.csv`, `study10_thirds.csv`, `study10_stayed_left.csv`, `study10_national_team.csv`, `study10_announced.csv`, `study10_placebo.csv`, `study10_pairs.csv`.
